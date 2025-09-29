@@ -1,0 +1,15 @@
+{% extends 'news/base.html' %}
+{% load static %}
+
+{% block content %}
+  <h1>Yangilik qo'shish</h1>
+  <div style="text-align: center; ">
+    <h2>Quyidagi yangilikni tahrirlang!</h2>
+    <form method="post" enctype="multipart/form-data">{% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" style="border: 5px solid blue; border-radius: 15px; BACKGROUND-COLOR: red; font-size: 24px; font-weight:bold;">
+          <b>SAQLASH</b>
+        </button>
+    </form>
+  </div>
+{% endblock content %}

@@ -1,11 +1,17 @@
-<html>
-    <head>
-    </head>
-    <body>
-        <h1>1 ta Yangilik</h1>
-        {{ new.title }}<hr>
-        {{ new.body}}<hr>
-        {{ new.published_time }}<hr>
-        <img src={{ new.image.url }} alt="good job " width="500px">
-    </body>
-</html>
+{% extends 'news/base.html' %}
+{% block content %}
+        <h1>1 ta YANGILIK</h1>
+        <div style="text-align: center">
+            <h1 style="line-height: 45px">{{ new.title }}<hr></h1>
+            {{ new.body }}<hr>
+            {{ created_at }}<hr>
+            <img style="margin-bottom: 30px" src="{{ new.image.url }}" alt="good job" width="500px">
+            <hr>
+            <hr>
+            <a href="{% url 'update_news' new.slug %}"><button type="submit" style="border: 5px solid red; border-radius: 15px ;BACKGROUND-COLOR: yellow;font-size: 24px; font-weight:bold; "><b>TAHRIRLASH</b></button></a>
+            <a href="{% url 'delete_news' new.slug %}"><button type="submit" style="border: 5px solid blue; border-radius: 15px ;BACKGROUND-COLOR: red; font-size: 24px ;font-weight:bold;"><b>O'CHIRISH</b></button></a>
+            <br>
+            <br>
+            <br>
+        </div >
+{% endblock content %}

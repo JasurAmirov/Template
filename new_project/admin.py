@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Category,New
+from .models import Category,New,Contact
 
 # admin.site.register(Category)
 # admin.site.register(New)
@@ -12,3 +12,4 @@ class NewAdmin(admin.ModelAdmin):
     list_filter = ["title","created_at","status"]
     prepopulated_fields = {"slug":("title",)}
     search_fields = ["title","slug"]
+admin.site.register(Contact)
